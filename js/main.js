@@ -8,11 +8,21 @@ import { Engine, LEVELS } from './engine.js';
 import { initAudio, setMuted, sfx } from './sound.js';
 import { wait, motion, busyCount } from './anim.js';
 import { makeRng } from './rng.js';
+import { lockZoom } from './nozoom.js';
+
+lockZoom();
 
 const STORE = 'dada-chess-v1';
 const $ = (id) => document.getElementById(id);
 
 const stage = $('stage');
+
+// The size of the stage itself (the layout viewport). Unlike innerWidth/innerHeight
+// on iOS, it does not shrink when the page is pinch-zoomed.
+function viewSize() {
+  const d = document.documentElement;
+  return { W: stage.clientWidth || d.clientWidth || window.innerWidth, H: stage.clientHeight || d.clientHeight || window.innerHeight };
+}
 const board = new BoardView($('board'), {
   canMove: () => canPlayerMove(),
   playerColor: () => state.color,
@@ -90,8 +100,7 @@ function restore() {
 /* --------------------------------------------------------------- layout */
 
 function computeLayout() {
-  const W = window.innerWidth;
-  const H = window.innerHeight;
+  const { W, H } = viewSize();
   const land = W >= H;
   const short = Math.min(W, H);
   const long = Math.max(W, H);
@@ -452,14 +461,14 @@ let fxScale = 1;
 
 function resizeFx() {
   fxScale = Math.min(window.devicePixelRatio || 1, 1.5);
-  fx.width = Math.round(window.innerWidth * fxScale);
-  fx.height = Math.round(window.innerHeight * fxScale);
+  const { W, H } = viewSize();
+  fx.width = Math.round(W * fxScale);
+  fx.height = Math.round(H * fxScale);
 }
 
 function confetti(kind) {
   if (motion < 1) return;
-  const W = window.innerWidth;
-  const H = window.innerHeight;
+  const { W, H } = viewSize();
   const u = Math.min(W, H) / 100;
   const pal = {
     win: ['#ad271d', '#e9dfc7', '#b4885b', '#1c1916', '#c49641', '#7d93a0', '#f1ede3', '#ad271d'],
@@ -491,7 +500,7 @@ function confetti(kind) {
       last = t;
       fxc.setTransform(fxScale, 0, 0, fxScale, 0, 0);
       fxc.clearRect(0, 0, W, H);
-      parts = parts.filter((p) => p.y < window.innerHeight + 40);
+      parts = parts.filter((p) => p.y < H + 40);
       for (const p of parts) {
         p.vy += p.g * dt;
         p.vy *= 0.985;
@@ -541,7 +550,8 @@ let lastSize = '';
 function onResize() {
   clearTimeout(resizeT);
   resizeT = setTimeout(() => {
-    const key = `${window.innerWidth}x${window.innerHeight}`;
+    const { W, H } = viewSize();
+    const key = `${W}x${H}`;
     if (key === lastSize) return;
     lastSize = key;
     build(false);
@@ -563,7 +573,7 @@ stage.addEventListener('contextmenu', (e) => e.preventDefault());
 /* ---------------------------------------------------------------- start */
 
 restore();
-lastSize = `${window.innerWidth}x${window.innerHeight}`;
+lastSize = `${viewSize().W}x${viewSize().H}`;
 build(true);
 setTimeout(() => {
   sfx.whoosh();

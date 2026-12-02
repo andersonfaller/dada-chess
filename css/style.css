@@ -6,12 +6,21 @@ body {
   background: #e6e2d9;
 }
 
-body {
+html,
+body,
+#stage,
+#stage * {
+  /* no browser gestures at all: no scrolling, no pinch, no double-tap zoom */
   touch-action: none;
+}
+
+body {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overscroll-behavior: none;
 }
 
