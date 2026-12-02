@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#e6e2d9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Xadrez contra o Stockfish dentro de uma colagem dadaísta que nunca fica parada.">
+  <title>Dada Chess</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Xadrez dadaísta contra o Stockfish">
+    <div id="wall" aria-hidden="true"></div>
+    <div id="art" aria-hidden="true"></div>
+    <div id="board" aria-label="Tabuleiro"></div>
+    <nav id="controls" aria-label="Controles"></nav>
+    <canvas id="fx" class="live" aria-hidden="true"></canvas>
+  </main>
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript><style>#stage{background:#e6e2d9}</style></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

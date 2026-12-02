@@ -1,0 +1,251 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #e6e2d9;
+}
+
+body {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #e6e2d9;
+}
+
+#wall,
+#art,
+#controls {
+  position: absolute;
+  inset: 0;
+}
+
+#wall {
+  z-index: 0;
+}
+
+#art {
+  z-index: 5;
+  pointer-events: none;
+}
+
+#board {
+  position: absolute;
+  z-index: 10;
+  touch-action: none;
+}
+
+#controls {
+  z-index: 20;
+  pointer-events: none;
+}
+
+#fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.fill {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 50%;
+}
+
+.sp > .inner {
+  transform-origin: 50% 50%;
+}
+
+/* pieces */
+.pc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.pc .bd,
+.pc .sh {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+
+#stage img {
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.picker {
+  position: absolute;
+  inset: 0;
+}
+
+.picker .backdrop {
+  position: absolute;
+  inset: -100vmax;
+  background: radial-gradient(circle at center, rgba(40, 28, 16, 0.1), rgba(40, 28, 16, 0.35));
+  animation: fade-in 0.25s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.picker .pc {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+svg.thread {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* the eye */
+.eye .iris {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.eye .lid {
+  will-change: transform;
+}
+
+/* gears & metronome */
+.gear {
+  position: absolute;
+  will-change: transform;
+}
+
+.metro .arm {
+  position: absolute;
+  will-change: transform;
+}
+
+/* controls */
+.ctl {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 50%;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ctl .face {
+  pointer-events: none;
+}
+
+.ctl .layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1), filter 0.25s;
+}
+
+.ctl:hover .layer {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.ctl:active .layer {
+  transform: scale(0.94) rotate(2deg);
+  transition-duration: 0.06s;
+}
+
+.ctl .corner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.ctl:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  border: 2px dashed #ad271d;
+  border-radius: 50%;
+  animation: spin 6s linear infinite;
+}
+
+.ctl.invite .face {
+  animation: invite 1.6s ease-in-out infinite;
+}
+
+@keyframes invite {
+  0%,
+  100% {
+    filter: none;
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgba(173, 39, 29, 0.55));
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctl.invite .face,
+  .ctl:focus-visible::after {
+    animation: none;
+  }
+}
